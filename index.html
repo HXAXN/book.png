@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★D:\책장★</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="D:\책장. 반투명 파란 플라스틱 책꽂이에 꽂힌 책들의 책등을 보고, 하나를 누르면 책이 앞으로 나와 표지, 책등, 뒤표지, 펼침면을 돌려 볼 수 있는 도서 디자인 포트폴리오 시안. 2000년대 반투명 플라스틱 문구 느낌의 책장 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+@font-face{font-family:"InsoSaemmulSub";src:url("assets/DOSSaemmul-shelf.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#174d86;--pale:#e8f6ff;--sky:#8fd3f4;--px:"InsoSaemmulSub","Galmuri11",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:22px;padding:24px 12px 32px;overflow-x:clip;font-family:var(--px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+h1{margin:0;font:400 32px/1.15 var(--px)}
+#now{margin:0;font-size:16px;min-height:1.5em}
+.help{margin:0;font-size:16px;line-height:1.8;color:#5b8fbf}
+.help b{font-weight:400;color:var(--ink)}
+.smp{font-size:13px;color:#5b8fbf;margin:0}
+</style>
+<header>
+  <h1>★D:\책장★</h1>
+  <p id="now">♡ 책을 골라 주세요</p>
+  <p class="help"><b>책등</b>에 올리면 살짝 빠지고, <b>클릭</b>하면 앞으로 나와요<br><b>표지 · 책등 · 뒤표지 · 펼침면</b> 돌려 보기 · <b>Esc</b> 닫기</p>
+</header>
+
+<style>
+#swrap{position:relative}
+#sstage{position:absolute;left:0;top:0;width:1214px;height:810px;transform-origin:0 0}
+#sstage>img{position:absolute;left:0;top:0;width:1214px;height:810px;pointer-events:none}
+#books{position:absolute;inset:0}
+.sp{position:absolute;border:0;padding:0;cursor:pointer;border-radius:4px 4px 2px 2px;transition:transform .2s ease-out;box-shadow:inset -5px 0 0 rgba(0,0,0,.12),inset 4px 0 0 rgba(255,255,255,.25)}
+.sp:hover,.sp:focus-visible{transform:translateY(-34px);outline:none}
+.sp .vt{position:absolute;inset:18px 0 58px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 24px/1 "Noto Serif KR",serif;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
+.sp .mk{position:absolute;left:50%;bottom:16px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:3px solid currentColor;opacity:.7}
+</style>
+<div id="swrap"><div id="sstage">
+  <img src="assets/rack_back.webp" alt="">
+  <div id="books"></div>
+  <img src="assets/rack_front.webp" alt="반투명 파란 플라스틱 책꽂이">
+</div></div>
+<p class="smp">책 제목과 표지는 모두 샘플이에요</p>
+
+<style>
+#ov{position:fixed;inset:0;z-index:20;background:rgba(232,246,255,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px}
+#ov.on{display:flex}
+.stg{perspective:1600px;height:var(--H);display:flex;align-items:center;justify-content:center}
+.bk{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.fc{position:absolute;top:0;height:100%;backface-visibility:hidden;border-radius:2px 6px 6px 2px;overflow:hidden}
+.fr{left:0;width:100%;transform:translateZ(calc(var(--T)/2))}
+.bkc{left:0;width:100%;transform:rotateY(180deg) translateZ(calc(var(--T)/2));border-radius:6px 2px 2px 6px}
+.spn{left:calc((var(--W) - var(--T))/2);width:var(--T);transform:rotateY(-90deg) translateZ(calc(var(--W)/2));border-radius:2px}
+.pgs{left:calc((var(--W) - var(--T))/2);width:var(--T);transform:rotateY(90deg) translateZ(calc(var(--W)/2) - 2px);background:repeating-linear-gradient(90deg,#fdfbf4 0 2px,#e9e4d6 2px 3px)}
+.cv{position:relative;width:100%;height:100%;padding:12% 10%;display:flex;flex-direction:column;justify-content:space-between;font-family:"Noto Serif KR",serif}
+.cv h2{margin:0;font-size:calc(var(--W)*.11);line-height:1.2;font-weight:700}
+.cv .au{font-size:calc(var(--W)*.045)}
+.cv .art{position:absolute;inset:0;pointer-events:none}
+.cv.bkside{justify-content:flex-end;gap:10px;font-size:calc(var(--W)*.04);line-height:1.7}
+.cv.bkside p{margin:0}
+.bar{width:38%;height:calc(var(--W)*.1);background:repeating-linear-gradient(90deg,#222 0 2px,#fff 2px 4px,#222 4px 5px,#fff 5px 8px);border:4px solid #fff}
+.spn .vt{position:absolute;inset:10% 0 16%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 calc(var(--T)*.42)/1 "Noto Serif KR",serif;white-space:nowrap}
+.spr{display:none;width:calc(var(--W)*2);height:var(--H);background:#fdfbf4;box-shadow:0 20px 40px -20px rgba(23,77,134,.6);border-radius:4px;position:relative}
+.spr::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:28px;margin-left:-14px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent)}
+.spr .pg{position:absolute;top:0;bottom:0;width:50%;padding:11% 9%;font-family:"Noto Serif KR",serif;color:#333}
+.spr .pg.l{left:0}.spr .pg.r{left:50%}
+.ln{height:calc(var(--H)*.012);background:#cfcac0;margin:0 0 calc(var(--H)*.028);border-radius:2px}
+.spr h3{margin:0 0 calc(var(--H)*.05);font-size:calc(var(--W)*.08)}
+.ill{height:55%;border-radius:4px;margin-bottom:8%}
+.stg.spread .bk{display:none}.stg.spread .spr{display:block}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ctl button{min-height:44px;padding:0 16px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:16px var(--px);border-radius:8px;cursor:pointer}
+.ctl button.on{background:var(--ink);color:#fff}
+.ctl button:hover:not(.on){background:var(--pale)}
+#cl{position:absolute;top:16px;right:16px;width:44px;height:44px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 22px/1 var(--px);border-radius:8px;cursor:pointer}
+.ttl{margin:0;font-size:18px;text-align:center}
+</style>
+<div id="ov" role="dialog" aria-modal="true" aria-label="책 보기">
+  <button id="cl" aria-label="닫기">×</button>
+  <p class="ttl" id="ttl"></p>
+  <div class="stg" id="stg">
+    <div class="bk" id="bk">
+      <div class="fc fr" id="fFr"></div>
+      <div class="fc spn" id="fSp"></div>
+      <div class="fc bkc" id="fBk"></div>
+      <div class="fc pgs"></div>
+    </div>
+    <div class="spr" id="spr"></div>
+  </div>
+  <div class="ctl" id="ctl">
+    <button data-v="front" class="on">표지</button><button data-v="spine">책등</button><button data-v="back">뒤표지</button><button data-v="spread">펼침면</button>
+  </div>
+</div>
+
+<script>
+{
+// sample books: [title, author, bg, ink, spine px, height px, art]
+const B=[
+ ['밤의 정원','김하늘','#1f2a5a','#f3d36b',44,300,'moon'],
+ ['파란 우체통','이소라','#2f7fd1','#fff',34,262,'stripe'],
+ ['열두 번째 계절','박지은','#f2e6d0','#b5432f',58,288,'circle'],
+ ['고양이 산책법','최유진','#f6b3c1','#4a2233',30,236,'dots'],
+ ['물결 노트','정다온','#cfe9e4','#1d5c58',40,274,'wave'],
+ ['작은 별 사전','한서윤','#fbe25a','#2b2b2b',52,248,'star'],
+ ['오후 세 시','윤가람','#3b3b3b','#f1ede4',36,292,'circle'],
+ ['초록 편지','강노을','#9ccf6a','#22401a',46,256,'stripe'],
+ ['겨울 수영장','서도윤','#dfe7f1','#2c4a7a',38,280,'wave'],
+ ['붉은 실','문채원','#c4372f','#fbe9d8',50,300,'dots'],
+ ['우리의 소풍','임하린','#f7d9a8','#6b3b16',32,244,'star'],
+ ['새벽 편의점','오지호','#5a4fa3','#f6f0ff',44,270,'moon'],
+ ['종이비행기','배수아','#ffffff','#1f6fb2',28,232,'stripe'],
+ ['숲의 지도','신우현','#2f5d3a','#e8f0c8',56,296,'circle']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=(t,c)=>({
+  moon:`<svg class="art" viewBox="0 0 100 150"><circle cx="68" cy="52" r="18" fill="${c}"/><circle cx="60" cy="47" r="16" fill="var(--bgc)"/></svg>`,
+  stripe:`<svg class="art" viewBox="0 0 100 150">${[0,1,2,3].map(i=>`<rect x="0" y="${70+i*14}" width="100" height="6" fill="${c}" opacity=".8"/>`).join('')}</svg>`,
+  circle:`<svg class="art" viewBox="0 0 100 150"><circle cx="50" cy="80" r="28" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="80" r="16" fill="${c}"/></svg>`,
+  dots:`<svg class="art" viewBox="0 0 100 150">${Array.from({length:20},(_,i)=>`<circle cx="${14+(i%5)*18}" cy="${62+Math.floor(i/5)*16}" r="4" fill="${c}"/>`).join('')}</svg>`,
+  wave:`<svg class="art" viewBox="0 0 100 150"><path d="M0 85 Q12 75 25 85 T50 85 T75 85 T100 85" fill="none" stroke="${c}" stroke-width="3"/><path d="M0 98 Q12 88 25 98 T50 98 T75 98 T100 98" fill="none" stroke="${c}" stroke-width="3"/></svg>`,
+  star:`<svg class="art" viewBox="0 0 100 150"><path d="M50 58 L57 76 L76 77 L61 89 L66 108 L50 97 L34 108 L39 89 L24 77 L43 76 Z" fill="${c}"/></svg>`
+})[t];
+
+const books=document.getElementById('books');
+// three compartments of the rack: [left, right] in stage px, books stand on y=685
+const COMP=[[150,408],[466,744],[802,1054]], GROUPS=[[0,1,2,3],[4,5,6,7],[8,9,10,11]], BASE=685, K=1.35, HK=1.85;
+books.innerHTML=GROUPS.map((g,ci)=>{
+  const [l,r]=COMP[ci], tot=g.reduce((s,i)=>s+B[i][4]*K,0)+(g.length-1)*4;
+  let x=l+(r-l-tot)/2;
+  return g.map(i=>{const [t,a,bg,ink,w,h]=B[i], bw=w*K, bh=h*HK, html=`<button class="sp" data-i="${i}" aria-label="${esc(t)}" style="left:${x}px;top:${BASE-bh}px;width:${bw}px;height:${bh}px;background:${bg};color:${ink}"><span class="vt">${esc(t)}</span><span class="mk"></span></button>`; x+=bw+4; return html}).join('');
+}).join('');
+
+const ov=document.getElementById('ov'), bk=document.getElementById('bk'), stg=document.getElementById('stg'), nowEl=document.getElementById('now');
+const ROT={front:'rotateY(-22deg) rotateX(4deg)',spine:'rotateY(78deg) rotateX(4deg)',back:'rotateY(160deg) rotateX(4deg)'};
+let cur=null;
+function size(b){
+  const H=Math.min(innerHeight*0.58,460,(innerWidth-40)/2/0.68), W=H*0.68, T=b[4]/b[5]*H*0.9;
+  ov.style.setProperty('--H',H+'px');ov.style.setProperty('--W',W+'px');ov.style.setProperty('--T',Math.max(T,18)+'px');
+}
+function view(v){
+  document.querySelectorAll('#ctl button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  stg.classList.toggle('spread',v==='spread');
+  if(v!=='spread') bk.style.transform=ROT[v];
+}
+function openBook(i){
+  const b=B[i], [t,a,bg,ink,,,ar]=b; cur=i;
+  size(b);
+  ov.style.setProperty('--bgc',bg);
+  document.getElementById('ttl').textContent=`${t} · ${a}`;
+  document.getElementById('fFr').innerHTML=`<div class="cv" style="background:${bg};color:${ink}">${art(ar,ink)}<h2>${esc(t)}</h2><span class="au">${esc(a)} 지음</span></div>`;
+  document.getElementById('fSp').innerHTML=`<div style="position:absolute;inset:0;background:${bg};color:${ink}"><span class="vt">${esc(t)}</span></div>`;
+  document.getElementById('fBk').innerHTML=`<div class="cv bkside" style="background:${bg};color:${ink}"><p>뒤표지 카피가 들어갈 자리예요. 책을 소개하는 두세 줄의 문장.</p><p>${esc(a)} 지음 · 샘플 출판사</p><div class="bar"></div></div>`;
+  document.getElementById('spr').innerHTML=`<div class="pg l"><h3>${esc(t)}</h3>${'<div class="ln"></div>'.repeat(9)}<div class="ln" style="width:60%"></div></div><div class="pg r"><div class="ill" style="background:${bg}"></div>${'<div class="ln"></div>'.repeat(5)}<div class="ln" style="width:40%"></div></div>`;
+  bk.style.transition='none'; bk.style.transform='rotateY(-90deg) translateZ(-200px)';
+  ov.classList.add('on'); view('front');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bk.style.transition='';view('front')}));
+  nowEl.textContent='♪ 보는 중: '+t;
+  document.getElementById('cl').focus();
+}
+function closeBook(){ov.classList.remove('on');cur=null;nowEl.textContent='♡ 책을 골라 주세요'}
+books.addEventListener('click',e=>{const s=e.target.closest('.sp');if(s)openBook(+s.dataset.i)});
+document.getElementById('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+document.getElementById('cl').addEventListener('click',closeBook);
+ov.addEventListener('click',e=>{if(e.target===ov)closeBook()});
+const order=['front','spine','back','spread'];
+addEventListener('keydown',e=>{
+  if(!ov.classList.contains('on')) return;
+  if(e.key==='Escape') closeBook();
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    const now=document.querySelector('#ctl .on').dataset.v; let k=order.indexOf(now)+(e.key==='ArrowRight'?1:-1);
+    view(order[(k+4)%4]);
+  }
+});
+addEventListener('resize',()=>{if(cur!=null)size(B[cur])});
+const sw=document.getElementById('swrap'), ss=document.getElementById('sstage');
+function fitShelf(){const z=Math.max(.2,Math.min((innerWidth-24)/1214,(innerHeight-220)/810,1)); ss.style.transform=`scale(${z})`; sw.style.width=1214*z+'px'; sw.style.height=810*z+'px'}
+addEventListener('resize',fitShelf); fitShelf();
+}
+</script>
+</body>
+</html>
